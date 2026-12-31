@@ -214,8 +214,8 @@ def extract_sessions_from_pcap(pcap_path: Path) -> tuple[list[dict], list[dict]]
         tot_pl = tot_fwd_pl + tot_bwd_pl
         tot_pl_enc = tot_fwd_pl_enc + tot_bwd_pl_enc
 
-        ip_ratio = _safe_ratio(bytes_client, bytes_server)
-        ip_ratio_enc = _safe_ratio(float(sum(enc_fwd_lens)), float(sum(enc_bwd_lens)))
+        ip_ratio = _safe_ratio(bytes_server, bytes_client)
+        ip_ratio_enc = _safe_ratio(float(sum(enc_bwd_lens)), float(sum(enc_fwd_lens)))
         payload_changes = float(
             sum(1 for i in range(1, len(payload_lens)) if payload_lens[i] != payload_lens[i - 1])
         )
@@ -323,7 +323,7 @@ def extract_sessions_from_pcap(pcap_path: Path) -> tuple[list[dict], list[dict]]
             "Total_length_of_backward_TCP_segment_enc": tot_bwd_seg_enc,
             "total_payload_per_session": tot_pl,
             "IPratio": ip_ratio,
-            "Goodput": _safe_ratio(tot_pl, tot_ip),
+            "Goodput": _safe_ratio(tot_pl, flow_dur),
             "total_payload_per_session_enc": tot_pl_enc,
             "IPratio_enc": ip_ratio_enc,
             "std_forward_packet_length_ratio": _safe_ratio(efl_std, fl_std),
