@@ -433,3 +433,17 @@ python src/ja4_extractor_dpkt.py
 
 * **Accuracy (порог 0.5, Clean):** `0.9970` (тест: `122,132` сессии).
 * Артефакты: `models/lgbm_timing_only.pkl`, `models/lgbm_timing_only_features.json`, `models/lgbm_timing_only_metrics.json`.
+
+### Оценка произвольных файлов (`.pcap`, `.pcapng`, `.csv`) обученной моделью (`src/detect_file.py`)
+Скрипт `src/detect_file.py` позволяет сразу оценивать любые сетевые дампы и CSV-таблицы с помощью сохранённых моделей `LightGBM` (`--model timing` по умолчанию или `--model strict`), дополняя ML-вероятность отпечатками `JA4`, доменом `SNI`, индексом `PCR` и эвристическими флагами NDR:
+
+```powershell
+# Оценка любого .pcap или .pcapng файла (устойчивой к padding моделью на 87 признаках)
+python src\detect_file.py data\pcap\sample_encrypted_traffic.pcap
+
+# Использование строгой модели на 146 признаках и сохранение отчёта в CSV
+python src\detect_file.py path\to\capture.pcapng --model strict --threshold 0.5 --out reports\scan_result.csv
+
+# Оценка табличного CSV-файла (схемы Mendeley)
+python src\detect_file.py data\raw\mendeley\session_based_dataset.csv --limit 1000
+```
